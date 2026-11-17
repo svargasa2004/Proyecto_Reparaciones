@@ -1,0 +1,23 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Menu.aspx.cs" Inherits="Reparaciones_SEFI.CapaPresentacion.Menu" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Reparaciones SEFI</title>
+    <link rel="stylesheet" type="text/css" href="/css/Estilos.css?v=6">
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="menu">
+            <span class="marca">Reparaciones SEFI</span>
+            <ul>
+                <li><a class="active" href="Inicio.aspx">Inicio</a></li>
+                <li><a href="Tecnicos.aspx">Técnicos</a></li>
+                <li><a href="Reparaciones.aspx">Reparaciones</a></li>
+            </ul>
+        </div>
+    </form>
+</body>
+</html>
