@@ -1,0 +1,57 @@
+﻿-- Base de datos Proyecto_Reparaciones
+-----------------------------------------------------------------------------
+
+if db_id('Proyecto_Reparaciones') is null
+    create database Proyecto_Reparaciones   
+GO
+
+use Proyecto_Reparaciones
+GO
+
+-- Borra las tablas si existen (primero las que dependen de otras)
+drop table if exists Reparaciones
+drop table if exists Equipos
+drop table if exists Tecnicos
+drop table if exists Usuarios
+GO
+
+create table Usuarios
+(
+   UsuarioID int identity(1,1) primary key,
+   Nombre varchar(50) not null,
+   CorreoElectronico varchar(100) not null,
+   Telefono varchar(20) null
+)
+GO
+
+create table Equipos
+(
+   EquipoID int identity(1,1) primary key,
+   TipoEquipo varchar(50) not null,
+   Modelo varchar(50) not null,
+   UsuarioID int not null foreign key references Usuarios(UsuarioID)
+)
+GO
+
+create table Tecnicos
+(
+   TecnicoID int identity(1,1) primary key,
+   Nombre varchar(50) not null,
+   Especialidad varchar(50) not null
+)
+GO
+
+create table Reparaciones
+(
+   ReparacionID int identity(1,1) primary key,
+   EquipoID int not null foreign key references Equipos(EquipoID),
+   TecnicoID int not null foreign key references Tecnicos(TecnicoID),
+   FechaSolicitud date not null,
+   Estado varchar(20) not null  -- Pendiente, En proceso, Terminada
+)
+GO
+
+select * from Usuarios
+select * from Equipos
+select * from Tecnicos
+select * from Reparaciones
