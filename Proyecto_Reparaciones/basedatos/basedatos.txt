@@ -9,6 +9,7 @@ use Proyecto_Reparaciones
 GO
 
 -- Borra las tablas si existen (primero las que dependen de otras)
+drop table if exists Asignaciones
 drop table if exists Reparaciones
 drop table if exists Equipos
 drop table if exists Tecnicos

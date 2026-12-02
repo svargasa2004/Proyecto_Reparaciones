@@ -19,6 +19,7 @@
                 <li><a class="active" href="Equipos.aspx">Equipos</a></li>
                 <li><a href="Tecnicos.aspx">Técnicos</a></li>
                 <li><a href="Reparaciones.aspx">Reparaciones</a></li>
+                <li><a href="Asignaciones.aspx">Asignaciones</a></li>
             </ul>
         </div>
         <div>

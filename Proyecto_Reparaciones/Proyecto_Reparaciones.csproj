@@ -68,9 +68,11 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="basedatos\basedatos.txt" />
+    <Content Include="basedatos\Asignaciones.sql" />
     <Content Include="CapaPresentacion\Inicio.aspx" />
     <Content Include="CapaPresentacion\Menu.aspx" />
     <Content Include="CapaPresentacion\Usuarios.aspx" />
+    <Content Include="CapaPresentacion\Asignaciones.aspx" />
     <Content Include="CapaPresentacion\Equipos.aspx" />
     <Content Include="CapaPresentacion\Tecnicos.aspx" />
     <Content Include="CapaPresentacion\Reparaciones.aspx" />
@@ -129,6 +131,15 @@
     </Compile>
     <Compile Include="CapaPresentacion\Equipos.aspx.designer.cs">
       <DependentUpon>Equipos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CapaLogica\Asignacion_Logica.cs" />
+    <Compile Include="CapaDatos\cls_asignacion.cs" />
+    <Compile Include="CapaPresentacion\Asignaciones.aspx.cs">
+      <DependentUpon>Asignaciones.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CapaPresentacion\Asignaciones.aspx.designer.cs">
+      <DependentUpon>Asignaciones.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
