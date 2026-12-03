@@ -17,13 +17,13 @@ namespace Proyecto_Reparaciones.Capa_Logica
             {
                 using (Conn = Capa_Logica.DBconn.obtenerConexion())
                 {
-                    SqlCommand cmd = new SqlCommand("Insert into Equipos (TipoEquipo, Modelo, UsuarioID) values (@tipoEquipo,@modelo,@usuarioID)", Conn)
+                    SqlCommand cmd = new SqlCommand("sp_InsertarEquipo", Conn)
                     {
-                        CommandType = CommandType.Text
+                        CommandType = CommandType.StoredProcedure
                     };
-                    cmd.Parameters.Add(new SqlParameter("@tipoEquipo", tipoEquipo));
-                    cmd.Parameters.Add(new SqlParameter("@modelo", modelo));
-                    cmd.Parameters.Add(new SqlParameter("@usuarioID", usuarioID));
+                    cmd.Parameters.Add(new SqlParameter("@TipoEquipo", tipoEquipo));
+                    cmd.Parameters.Add(new SqlParameter("@Modelo", modelo));
+                    cmd.Parameters.Add(new SqlParameter("@UsuarioID", usuarioID));
 
                     retorno = cmd.ExecuteNonQuery();
                 }
@@ -48,14 +48,14 @@ namespace Proyecto_Reparaciones.Capa_Logica
             {
                 using (Conn = Capa_Logica.DBconn.obtenerConexion())
                 {
-                    SqlCommand cmd = new SqlCommand("update Equipos set TipoEquipo=@tipoEquipo, Modelo=@modelo, UsuarioID=@usuarioID where EquipoID=@equipoID", Conn)
+                    SqlCommand cmd = new SqlCommand("sp_ModificarEquipo", Conn)
                     {
-                        CommandType = CommandType.Text
+                        CommandType = CommandType.StoredProcedure
                     };
-                    cmd.Parameters.Add(new SqlParameter("@equipoID", equipoID));
-                    cmd.Parameters.Add(new SqlParameter("@tipoEquipo", tipoEquipo));
-                    cmd.Parameters.Add(new SqlParameter("@modelo", modelo));
-                    cmd.Parameters.Add(new SqlParameter("@usuarioID", usuarioID));
+                    cmd.Parameters.Add(new SqlParameter("@EquipoID", equipoID));
+                    cmd.Parameters.Add(new SqlParameter("@TipoEquipo", tipoEquipo));
+                    cmd.Parameters.Add(new SqlParameter("@Modelo", modelo));
+                    cmd.Parameters.Add(new SqlParameter("@UsuarioID", usuarioID));
 
                     retorno = cmd.ExecuteNonQuery();
                 }
@@ -80,11 +80,11 @@ namespace Proyecto_Reparaciones.Capa_Logica
             {
                 using (Conn = Capa_Logica.DBconn.obtenerConexion())
                 {
-                    SqlCommand cmd = new SqlCommand("Delete from Equipos where EquipoID=@equipoID", Conn)
+                    SqlCommand cmd = new SqlCommand("sp_BorrarEquipo", Conn)
                     {
-                        CommandType = CommandType.Text
+                        CommandType = CommandType.StoredProcedure
                     };
-                    cmd.Parameters.Add(new SqlParameter("@equipoID", equipoID));
+                    cmd.Parameters.Add(new SqlParameter("@EquipoID", equipoID));
 
                     retorno = cmd.ExecuteNonQuery();
                 }
@@ -109,9 +109,9 @@ namespace Proyecto_Reparaciones.Capa_Logica
             {
                 using (Conn = Capa_Logica.DBconn.obtenerConexion())
                 {
-                    SqlCommand cmd = new SqlCommand("select e.EquipoID, e.TipoEquipo, e.Modelo, e.UsuarioID, u.Nombre as Usuario from Equipos e inner join Usuarios u on e.UsuarioID = u.UsuarioID order by e.EquipoID", Conn)
+                    SqlCommand cmd = new SqlCommand("sp_ConsultarEquipos", Conn)
                     {
-                        CommandType = CommandType.Text
+                        CommandType = CommandType.StoredProcedure
                     };
                     SqlDataAdapter da = new SqlDataAdapter(cmd);
                     da.Fill(tabla);

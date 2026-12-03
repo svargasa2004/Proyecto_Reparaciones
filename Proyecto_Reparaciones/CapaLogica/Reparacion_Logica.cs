@@ -17,14 +17,14 @@ namespace Proyecto_Reparaciones.Capa_Logica
             {
                 using (Conn = Capa_Logica.DBconn.obtenerConexion())
                 {
-                    SqlCommand cmd = new SqlCommand("Insert into Reparaciones (EquipoID, TecnicoID, FechaSolicitud, Estado) values (@equipoID,@tecnicoID,@fechaSolicitud,@estado)", Conn)
+                    SqlCommand cmd = new SqlCommand("sp_InsertarReparacion", Conn)
                     {
-                        CommandType = CommandType.Text
+                        CommandType = CommandType.StoredProcedure
                     };
-                    cmd.Parameters.Add(new SqlParameter("@equipoID", equipoID));
-                    cmd.Parameters.Add(new SqlParameter("@tecnicoID", tecnicoID));
-                    cmd.Parameters.Add(new SqlParameter("@fechaSolicitud", fechaSolicitud));
-                    cmd.Parameters.Add(new SqlParameter("@estado", estado));
+                    cmd.Parameters.Add(new SqlParameter("@EquipoID", equipoID));
+                    cmd.Parameters.Add(new SqlParameter("@TecnicoID", tecnicoID));
+                    cmd.Parameters.Add(new SqlParameter("@FechaSolicitud", fechaSolicitud));
+                    cmd.Parameters.Add(new SqlParameter("@Estado", estado));
 
                     retorno = cmd.ExecuteNonQuery();
                 }
@@ -49,15 +49,15 @@ namespace Proyecto_Reparaciones.Capa_Logica
             {
                 using (Conn = Capa_Logica.DBconn.obtenerConexion())
                 {
-                    SqlCommand cmd = new SqlCommand("update Reparaciones set EquipoID=@equipoID, TecnicoID=@tecnicoID, FechaSolicitud=@fechaSolicitud, Estado=@estado where ReparacionID=@reparacionID", Conn)
+                    SqlCommand cmd = new SqlCommand("sp_ModificarReparacion", Conn)
                     {
-                        CommandType = CommandType.Text
+                        CommandType = CommandType.StoredProcedure
                     };
-                    cmd.Parameters.Add(new SqlParameter("@reparacionID", reparacionID));
-                    cmd.Parameters.Add(new SqlParameter("@equipoID", equipoID));
-                    cmd.Parameters.Add(new SqlParameter("@tecnicoID", tecnicoID));
-                    cmd.Parameters.Add(new SqlParameter("@fechaSolicitud", fechaSolicitud));
-                    cmd.Parameters.Add(new SqlParameter("@estado", estado));
+                    cmd.Parameters.Add(new SqlParameter("@ReparacionID", reparacionID));
+                    cmd.Parameters.Add(new SqlParameter("@EquipoID", equipoID));
+                    cmd.Parameters.Add(new SqlParameter("@TecnicoID", tecnicoID));
+                    cmd.Parameters.Add(new SqlParameter("@FechaSolicitud", fechaSolicitud));
+                    cmd.Parameters.Add(new SqlParameter("@Estado", estado));
 
                     retorno = cmd.ExecuteNonQuery();
                 }
@@ -82,11 +82,11 @@ namespace Proyecto_Reparaciones.Capa_Logica
             {
                 using (Conn = Capa_Logica.DBconn.obtenerConexion())
                 {
-                    SqlCommand cmd = new SqlCommand("Delete from Reparaciones where ReparacionID=@reparacionID", Conn)
+                    SqlCommand cmd = new SqlCommand("sp_BorrarReparacion", Conn)
                     {
-                        CommandType = CommandType.Text
+                        CommandType = CommandType.StoredProcedure
                     };
-                    cmd.Parameters.Add(new SqlParameter("@reparacionID", reparacionID));
+                    cmd.Parameters.Add(new SqlParameter("@ReparacionID", reparacionID));
 
                     retorno = cmd.ExecuteNonQuery();
                 }
@@ -111,9 +111,9 @@ namespace Proyecto_Reparaciones.Capa_Logica
             {
                 using (Conn = Capa_Logica.DBconn.obtenerConexion())
                 {
-                    SqlCommand cmd = new SqlCommand("select r.ReparacionID, r.EquipoID, r.TecnicoID, t.Nombre as Tecnico, r.FechaSolicitud, r.Estado from Reparaciones r inner join Tecnicos t on r.TecnicoID = t.TecnicoID", Conn)
+                    SqlCommand cmd = new SqlCommand("sp_ConsultarReparaciones", Conn)
                     {
-                        CommandType = CommandType.Text
+                        CommandType = CommandType.StoredProcedure
                     };
                     SqlDataAdapter da = new SqlDataAdapter(cmd);
                     da.Fill(tabla);

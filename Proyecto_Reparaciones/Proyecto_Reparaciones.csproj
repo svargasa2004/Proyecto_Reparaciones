@@ -69,6 +69,10 @@
   <ItemGroup>
     <Content Include="basedatos\basedatos.txt" />
     <Content Include="basedatos\Asignaciones.sql" />
+    <Content Include="basedatos\Reparaciones.sql" />
+    <Content Include="basedatos\Tecnicos.sql" />
+    <Content Include="basedatos\Equipos.sql" />
+    <Content Include="basedatos\Usuarios.sql" />
     <Content Include="CapaPresentacion\Inicio.aspx" />
     <Content Include="CapaPresentacion\Menu.aspx" />
     <Content Include="CapaPresentacion\Usuarios.aspx" />

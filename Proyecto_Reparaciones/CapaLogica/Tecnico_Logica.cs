@@ -17,25 +17,12 @@ namespace Proyecto_Reparaciones.Capa_Logica
             {
                 using (Conn = Capa_Logica.DBconn.obtenerConexion())
                 {
-                    string sql = @"
-                        declare @id int;
-
-                        if not exists (select 1 from Tecnicos where TecnicoID = 1)
-                            set @id = 1;
-                        else
-                            select @id = min(TecnicoID) + 1 from Tecnicos t
-                            where not exists (select 1 from Tecnicos t2 where t2.TecnicoID = t.TecnicoID + 1);
-
-                        set identity_insert Tecnicos on;
-                        insert into Tecnicos (TecnicoID, Nombre, Especialidad) values (@id, @nombre, @especialidad);
-                        set identity_insert Tecnicos off;";
-
-                    SqlCommand cmd = new SqlCommand(sql, Conn)
+                    SqlCommand cmd = new SqlCommand("sp_InsertarTecnico", Conn)
                     {
-                        CommandType = CommandType.Text
+                        CommandType = CommandType.StoredProcedure
                     };
-                    cmd.Parameters.Add(new SqlParameter("@nombre", nombre));
-                    cmd.Parameters.Add(new SqlParameter("@especialidad", especialidad));
+                    cmd.Parameters.Add(new SqlParameter("@Nombre", nombre));
+                    cmd.Parameters.Add(new SqlParameter("@Especialidad", especialidad));
 
                     retorno = cmd.ExecuteNonQuery();
                 }
@@ -60,13 +47,13 @@ namespace Proyecto_Reparaciones.Capa_Logica
             {
                 using (Conn = Capa_Logica.DBconn.obtenerConexion())
                 {
-                    SqlCommand cmd = new SqlCommand("update Tecnicos set Nombre=@nombre, Especialidad=@especialidad where TecnicoID=@tecnicoID", Conn)
+                    SqlCommand cmd = new SqlCommand("sp_ModificarTecnico", Conn)
                     {
-                        CommandType = CommandType.Text
+                        CommandType = CommandType.StoredProcedure
                     };
-                    cmd.Parameters.Add(new SqlParameter("@tecnicoID", tecnicoID));
-                    cmd.Parameters.Add(new SqlParameter("@nombre", nombre));
-                    cmd.Parameters.Add(new SqlParameter("@especialidad", especialidad));
+                    cmd.Parameters.Add(new SqlParameter("@TecnicoID", tecnicoID));
+                    cmd.Parameters.Add(new SqlParameter("@Nombre", nombre));
+                    cmd.Parameters.Add(new SqlParameter("@Especialidad", especialidad));
 
                     retorno = cmd.ExecuteNonQuery();
                 }
@@ -91,11 +78,11 @@ namespace Proyecto_Reparaciones.Capa_Logica
             {
                 using (Conn = Capa_Logica.DBconn.obtenerConexion())
                 {
-                    SqlCommand cmd = new SqlCommand("Delete from Tecnicos where TecnicoID=@tecnicoID", Conn)
+                    SqlCommand cmd = new SqlCommand("sp_BorrarTecnico", Conn)
                     {
-                        CommandType = CommandType.Text
+                        CommandType = CommandType.StoredProcedure
                     };
-                    cmd.Parameters.Add(new SqlParameter("@tecnicoID", tecnicoID));
+                    cmd.Parameters.Add(new SqlParameter("@TecnicoID", tecnicoID));
 
                     retorno = cmd.ExecuteNonQuery();
                 }
@@ -120,9 +107,9 @@ namespace Proyecto_Reparaciones.Capa_Logica
             {
                 using (Conn = Capa_Logica.DBconn.obtenerConexion())
                 {
-                    SqlCommand cmd = new SqlCommand("select * from Tecnicos", Conn)
+                    SqlCommand cmd = new SqlCommand("sp_ConsultarTecnicos", Conn)
                     {
-                        CommandType = CommandType.Text
+                        CommandType = CommandType.StoredProcedure
                     };
                     SqlDataAdapter da = new SqlDataAdapter(cmd);
                     da.Fill(tabla);

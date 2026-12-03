@@ -17,13 +17,13 @@ namespace Proyecto_Reparaciones.Capa_Logica
             {
                 using (Conn = Capa_Logica.DBconn.obtenerConexion())
                 {
-                    SqlCommand cmd = new SqlCommand("Insert into Usuarios (Nombre, CorreoElectronico, Telefono) values (@nombre,@correo,@telefono)", Conn)
+                    SqlCommand cmd = new SqlCommand("sp_InsertarUsuario", Conn)
                     {
-                        CommandType = CommandType.Text
+                        CommandType = CommandType.StoredProcedure
                     };
-                    cmd.Parameters.Add(new SqlParameter("@nombre", nombre));
-                    cmd.Parameters.Add(new SqlParameter("@correo", correo));
-                    cmd.Parameters.Add(new SqlParameter("@telefono", telefono == "" ? (object)DBNull.Value : telefono));
+                    cmd.Parameters.Add(new SqlParameter("@Nombre", nombre));
+                    cmd.Parameters.Add(new SqlParameter("@CorreoElectronico", correo));
+                    cmd.Parameters.Add(new SqlParameter("@Telefono", telefono == "" ? (object)DBNull.Value : telefono));
 
                     retorno = cmd.ExecuteNonQuery();
                 }
@@ -48,14 +48,14 @@ namespace Proyecto_Reparaciones.Capa_Logica
             {
                 using (Conn = Capa_Logica.DBconn.obtenerConexion())
                 {
-                    SqlCommand cmd = new SqlCommand("update Usuarios set Nombre=@nombre, CorreoElectronico=@correo, Telefono=@telefono where UsuarioID=@usuarioID", Conn)
+                    SqlCommand cmd = new SqlCommand("sp_ModificarUsuario", Conn)
                     {
-                        CommandType = CommandType.Text
+                        CommandType = CommandType.StoredProcedure
                     };
-                    cmd.Parameters.Add(new SqlParameter("@usuarioID", usuarioID));
-                    cmd.Parameters.Add(new SqlParameter("@nombre", nombre));
-                    cmd.Parameters.Add(new SqlParameter("@correo", correo));
-                    cmd.Parameters.Add(new SqlParameter("@telefono", telefono == "" ? (object)DBNull.Value : telefono));
+                    cmd.Parameters.Add(new SqlParameter("@UsuarioID", usuarioID));
+                    cmd.Parameters.Add(new SqlParameter("@Nombre", nombre));
+                    cmd.Parameters.Add(new SqlParameter("@CorreoElectronico", correo));
+                    cmd.Parameters.Add(new SqlParameter("@Telefono", telefono == "" ? (object)DBNull.Value : telefono));
 
                     retorno = cmd.ExecuteNonQuery();
                 }
@@ -80,11 +80,11 @@ namespace Proyecto_Reparaciones.Capa_Logica
             {
                 using (Conn = Capa_Logica.DBconn.obtenerConexion())
                 {
-                    SqlCommand cmd = new SqlCommand("Delete from Usuarios where UsuarioID=@usuarioID", Conn)
+                    SqlCommand cmd = new SqlCommand("sp_BorrarUsuario", Conn)
                     {
-                        CommandType = CommandType.Text
+                        CommandType = CommandType.StoredProcedure
                     };
-                    cmd.Parameters.Add(new SqlParameter("@usuarioID", usuarioID));
+                    cmd.Parameters.Add(new SqlParameter("@UsuarioID", usuarioID));
 
                     retorno = cmd.ExecuteNonQuery();
                 }
@@ -109,9 +109,9 @@ namespace Proyecto_Reparaciones.Capa_Logica
             {
                 using (Conn = Capa_Logica.DBconn.obtenerConexion())
                 {
-                    SqlCommand cmd = new SqlCommand("select * from Usuarios order by UsuarioID", Conn)
+                    SqlCommand cmd = new SqlCommand("sp_ConsultarUsuarios", Conn)
                     {
-                        CommandType = CommandType.Text
+                        CommandType = CommandType.StoredProcedure
                     };
                     SqlDataAdapter da = new SqlDataAdapter(cmd);
                     da.Fill(tabla);
