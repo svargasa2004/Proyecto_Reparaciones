@@ -20,6 +20,15 @@
                 <li><a href="Tecnicos.aspx">Técnicos</a></li>
                 <li><a class="active" href="Reparaciones.aspx">Reparaciones</a></li>
                 <li><a href="Asignaciones.aspx">Asignaciones</a></li>
+                <li>
+                    <asp:LinkButton
+                        ID="btnCerrarSesion"
+                        runat="server"
+                        CausesValidation="false"
+                        OnClick="btnCerrarSesion_Click">
+                        Cerrar sesión
+                    </asp:LinkButton>
+                </li>
             </ul>
         </div>
         <div>

@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Web;
+using System.Web.Security;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using System.Web.Security;
 
 namespace Proyecto_Reparaciones.CapaPresentacion
 {
@@ -117,6 +119,19 @@ namespace Proyecto_Reparaciones.CapaPresentacion
             {
                 lblmensaje.Text = "No existe una reparación con ese ID.";
             }
+        }
+        protected void btnCerrarSesion_Click(
+            object sender, EventArgs e)
+        {
+            FormsAuthentication.SignOut();
+
+            Session.Clear();
+
+            Session.Abandon();
+
+            Response.Redirect("Login.aspx", false);
+
+            Context.ApplicationInstance.CompleteRequest();
         }
     }
 }
