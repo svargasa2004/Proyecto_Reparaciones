@@ -70,6 +70,7 @@
     <Content Include="basedatos\basedatos.txt" />
     <Content Include="basedatos\Asignaciones.sql" />
     <Content Include="basedatos\CuentasAcceso.sql" />
+    <Content Include="basedatos\DetallesReparacion.sql" />
     <Content Include="basedatos\Reparaciones.sql" />
     <Content Include="basedatos\Tecnicos.sql" />
     <Content Include="basedatos\Equipos.sql" />
