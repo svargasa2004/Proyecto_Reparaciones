@@ -75,6 +75,7 @@
     <Content Include="basedatos\Tecnicos.sql" />
     <Content Include="basedatos\Equipos.sql" />
     <Content Include="basedatos\Usuarios.sql" />
+    <Content Include="CapaPresentacion\DetallesReparacion.aspx" />
     <Content Include="CapaPresentacion\Inicio.aspx" />
     <Content Include="CapaPresentacion\Login.aspx" />
     <Content Include="CapaPresentacion\Menu.aspx" />
@@ -89,12 +90,21 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CapaDatos\cls_cuenta_acceso.cs" />
+    <Compile Include="CapaDatos\cls_detalles_reparacion.cs" />
     <Compile Include="CapaLogica\DBconn.cs" />
+    <Compile Include="CapaLogica\DetallesReparacion_Logica.cs" />
     <Compile Include="CapaLogica\Login_Logica.cs" />
     <Compile Include="CapaLogica\Tecnico_Logica.cs" />
     <Compile Include="CapaLogica\Reparacion_Logica.cs" />
     <Compile Include="CapaDatos\cls_tecnico.cs" />
     <Compile Include="CapaDatos\cls_reparacion.cs" />
+    <Compile Include="CapaPresentacion\DetallesReparacion.aspx.cs">
+      <DependentUpon>DetallesReparacion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CapaPresentacion\DetallesReparacion.aspx.designer.cs">
+      <DependentUpon>DetallesReparacion.aspx</DependentUpon>
+    </Compile>
     <Compile Include="CapaPresentacion\Inicio.aspx.cs">
       <DependentUpon>Inicio.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

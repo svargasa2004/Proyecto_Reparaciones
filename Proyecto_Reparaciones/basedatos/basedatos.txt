@@ -58,7 +58,8 @@ create table DetallesReparacion
    DetalleID int identity(1,1) primary key,
    ReparacionID int not null foreign key references Reparaciones(ReparacionID),
    Descripcion varchar(200) not null,
-   Costo decimal(10,2) not null
+   FechaInicio date not null,
+   FechaFin date null
 )
 GO
 
