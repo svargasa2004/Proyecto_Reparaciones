@@ -1,44 +1,54 @@
-﻿
+﻿    
 
 
 USE Proyecto_Reparaciones
 GO
 
--- Crear tabla de cuentas de acceso
-
-IF OBJECT_ID('dbo.CuentasAcceso', 'U') IS NULL
-BEGIN
-    CREATE TABLE CuentasAcceso
-    (
-        CuentaID INT IDENTITY(1,1) PRIMARY KEY,
-        NombreUsuario VARCHAR(50) NOT NULL UNIQUE,
-        ContrasenaHash VARCHAR(255) NOT NULL,
-        Activo BIT NOT NULL DEFAULT 1
-    )
-END
+create or alter procedure sp_ConsultarDetallesReparacion
+as
+begin
+    select
+        d.DetalleID,
+        d.ReparacionID,
+        d.Descripcion,
+        d.Costo
+    from DetallesReparacion d
+    inner join Reparaciones r on d.ReparacionID = r.ReparacionID
+    order by d.DetalleID
+end
 GO
 
--- Consultar cuenta de acceso
-
-CREATE OR ALTER PROCEDURE sp_ConsultarCuentaAcceso
-    @NombreUsuario VARCHAR(50)
-AS
-BEGIN
-    SELECT CuentaID, NombreUsuario, ContrasenaHash
-    FROM CuentasAcceso
-    WHERE NombreUsuario = @NombreUsuario
-    AND Activo = 1
-END
+create or alter procedure sp_InsertarDetalleReparacion
+    @ReparacionID int,
+    @Descripcion varchar(200),
+    @Costo decimal(10,2)
+as
+begin
+    insert into DetallesReparacion (ReparacionID, Descripcion, Costo)
+    values (@ReparacionID, @Descripcion, @Costo)
+end
 GO
 
--- Insertar cuenta de acceso
+create or alter procedure sp_ModificarDetalleReparacion
+    @DetalleID int,
+    @ReparacionID int,
+    @Descripcion varchar(200),
+    @Costo decimal(10,2)
+as
+begin
+    update DetallesReparacion
+    set ReparacionID = @ReparacionID,
+        Descripcion = @Descripcion,
+        Costo = @Costo
+    where DetalleID = @DetalleID
+end
+GO
 
-CREATE OR ALTER PROCEDURE sp_InsertarCuentaAcceso
-    @NombreUsuario VARCHAR(50),
-    @ContrasenaHash VARCHAR(255)
-AS
-BEGIN
-    INSERT INTO CuentasAcceso (NombreUsuario, ContrasenaHash)
-    VALUES (@NombreUsuario, @ContrasenaHash)
-END
+create or alter procedure sp_BorrarDetalleReparacion
+    @DetalleID int
+as
+begin
+    delete from DetallesReparacion
+    where DetalleID = @DetalleID
+end
 GO

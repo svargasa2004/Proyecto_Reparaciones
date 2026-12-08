@@ -14,6 +14,7 @@ drop table if exists Reparaciones
 drop table if exists Equipos
 drop table if exists Tecnicos
 drop table if exists Usuarios
+drop table if exists DetallesReparacion
 GO
 
 create table Usuarios
@@ -52,7 +53,17 @@ create table Reparaciones
 )
 GO
 
+create table DetallesReparacion
+(
+   DetalleID int identity(1,1) primary key,
+   ReparacionID int not null foreign key references Reparaciones(ReparacionID),
+   Descripcion varchar(200) not null,
+   Costo decimal(10,2) not null
+)
+GO
+
 select * from Usuarios
 select * from Equipos
 select * from Tecnicos
 select * from Reparaciones
+select * from DetallesReparacion
