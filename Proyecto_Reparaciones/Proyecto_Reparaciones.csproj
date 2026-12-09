@@ -68,6 +68,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="basedatos\basedatos.txt" />
+    <Content Include="basedatos\ScriptCompleto.sql" />
     <Content Include="basedatos\Asignaciones.sql" />
     <Content Include="basedatos\CuentasAcceso.sql" />
     <Content Include="basedatos\DetallesReparacion.sql" />

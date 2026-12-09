@@ -1,22 +1,17 @@
-﻿-- Base de datos Proyecto_Reparaciones
------------------------------------------------------------------------------
+﻿-- =====================================================
+-- PROYECTO REPARACIONES - SCRIPT COMPLETO
+-- =====================================================
 
 if db_id('Proyecto_Reparaciones') is null
-    create database Proyecto_Reparaciones   
+    create database Proyecto_Reparaciones
 GO
 
 use Proyecto_Reparaciones
 GO
 
+-- ================= TABLAS =================
 
-drop table if exists Asignaciones
-drop table if exists DetallesReparacion
-drop table if exists Reparaciones
-drop table if exists Equipos
-drop table if exists Tecnicos
-drop table if exists Usuarios
-GO
-
+if object_id('Usuarios', 'U') is null
 create table Usuarios
 (
    UsuarioID int identity(1,1) primary key,
@@ -26,6 +21,7 @@ create table Usuarios
 )
 GO
 
+if object_id('Equipos', 'U') is null
 create table Equipos
 (
    EquipoID int identity(1,1) primary key,
@@ -35,6 +31,7 @@ create table Equipos
 )
 GO
 
+if object_id('Tecnicos', 'U') is null
 create table Tecnicos
 (
    TecnicoID int identity(1,1) primary key,
@@ -43,16 +40,28 @@ create table Tecnicos
 )
 GO
 
+if object_id('Reparaciones', 'U') is null
 create table Reparaciones
 (
    ReparacionID int identity(1,1) primary key,
    EquipoID int not null foreign key references Equipos(EquipoID),
    TecnicoID int not null foreign key references Tecnicos(TecnicoID),
    FechaSolicitud date not null,
-   Estado varchar(20) not null  -- Pendiente, En proceso, Terminada
+   Estado varchar(20) not null
 )
 GO
 
+if object_id('Asignaciones', 'U') is null
+create table Asignaciones
+(
+   AsignacionID int identity(1,1) primary key,
+   ReparacionID int not null foreign key references Reparaciones(ReparacionID),
+   TecnicoID int not null foreign key references Tecnicos(TecnicoID),
+   FechaAsignacion date not null
+)
+GO
+
+if object_id('DetallesReparacion', 'U') is null
 create table DetallesReparacion
 (
    DetalleID int identity(1,1) primary key,
@@ -63,8 +72,336 @@ create table DetallesReparacion
 )
 GO
 
-select * from Usuarios
-select * from Equipos
-select * from Tecnicos
-select * from Reparaciones
-select * from DetallesReparacion
+if object_id('CuentasAcceso', 'U') is null
+create table CuentasAcceso
+(
+   CuentaID int identity(1,1) primary key,
+   NombreUsuario varchar(50) not null unique,
+   ContrasenaHash varchar(255) not null,
+   Activo bit not null default 1
+)
+GO
+
+-- ================= USUARIOS =================
+
+create or alter procedure sp_ConsultarUsuarios
+as
+begin
+    select UsuarioID, Nombre, CorreoElectronico, Telefono
+    from Usuarios
+    order by UsuarioID
+end
+GO
+
+create or alter procedure sp_InsertarUsuario
+    @Nombre varchar(50),
+    @CorreoElectronico varchar(100),
+    @Telefono varchar(20) = null
+as
+begin
+    insert into Usuarios (Nombre, CorreoElectronico, Telefono)
+    values (@Nombre, @CorreoElectronico, @Telefono)
+end
+GO
+
+create or alter procedure sp_ModificarUsuario
+    @UsuarioID int,
+    @Nombre varchar(50),
+    @CorreoElectronico varchar(100),
+    @Telefono varchar(20) = null
+as
+begin
+    update Usuarios
+    set Nombre = @Nombre,
+        CorreoElectronico = @CorreoElectronico,
+        Telefono = @Telefono
+    where UsuarioID = @UsuarioID
+end
+GO
+
+create or alter procedure sp_BorrarUsuario
+    @UsuarioID int
+as
+begin
+    delete from Usuarios
+    where UsuarioID = @UsuarioID
+end
+GO
+
+-- ================= EQUIPOS =================
+
+create or alter procedure sp_ConsultarEquipos
+as
+begin
+    select e.EquipoID, e.TipoEquipo, e.Modelo, e.UsuarioID, u.Nombre as Usuario
+    from Equipos e
+    inner join Usuarios u on e.UsuarioID = u.UsuarioID
+    order by e.EquipoID
+end
+GO
+
+create or alter procedure sp_InsertarEquipo
+    @TipoEquipo varchar(50),
+    @Modelo varchar(50),
+    @UsuarioID int
+as
+begin
+    insert into Equipos (TipoEquipo, Modelo, UsuarioID)
+    values (@TipoEquipo, @Modelo, @UsuarioID)
+end
+GO
+
+create or alter procedure sp_ModificarEquipo
+    @EquipoID int,
+    @TipoEquipo varchar(50),
+    @Modelo varchar(50),
+    @UsuarioID int
+as
+begin
+    update Equipos
+    set TipoEquipo = @TipoEquipo,
+        Modelo = @Modelo,
+        UsuarioID = @UsuarioID
+    where EquipoID = @EquipoID
+end
+GO
+
+create or alter procedure sp_BorrarEquipo
+    @EquipoID int
+as
+begin
+    delete from Equipos
+    where EquipoID = @EquipoID
+end
+GO
+
+-- ================= TECNICOS =================
+
+create or alter procedure sp_ConsultarTecnicos
+as
+begin
+    select TecnicoID, Nombre, Especialidad
+    from Tecnicos
+    order by TecnicoID
+end
+GO
+
+-- Usa el ID libre mas bajo (si se borro el 1, el siguiente toma el 1)
+create or alter procedure sp_InsertarTecnico
+    @Nombre varchar(50),
+    @Especialidad varchar(50)
+as
+begin
+    declare @id int;
+
+    if not exists (select 1 from Tecnicos where TecnicoID = 1)
+        set @id = 1;
+    else
+        select @id = min(TecnicoID) + 1 from Tecnicos t
+        where not exists (select 1 from Tecnicos t2 where t2.TecnicoID = t.TecnicoID + 1);
+
+    set identity_insert Tecnicos on;
+    insert into Tecnicos (TecnicoID, Nombre, Especialidad)
+    values (@id, @Nombre, @Especialidad);
+    set identity_insert Tecnicos off;
+end
+GO
+
+create or alter procedure sp_ModificarTecnico
+    @TecnicoID int,
+    @Nombre varchar(50),
+    @Especialidad varchar(50)
+as
+begin
+    update Tecnicos
+    set Nombre = @Nombre,
+        Especialidad = @Especialidad
+    where TecnicoID = @TecnicoID
+end
+GO
+
+create or alter procedure sp_BorrarTecnico
+    @TecnicoID int
+as
+begin
+    delete from Tecnicos
+    where TecnicoID = @TecnicoID
+end
+GO
+
+-- ================= REPARACIONES =================
+
+create or alter procedure sp_ConsultarReparaciones
+as
+begin
+    select r.ReparacionID, r.EquipoID, r.TecnicoID, t.Nombre as Tecnico,
+           r.FechaSolicitud, r.Estado
+    from Reparaciones r
+    inner join Tecnicos t on r.TecnicoID = t.TecnicoID
+    order by r.ReparacionID
+end
+GO
+
+create or alter procedure sp_InsertarReparacion
+    @EquipoID int,
+    @TecnicoID int,
+    @FechaSolicitud date,
+    @Estado varchar(20)
+as
+begin
+    insert into Reparaciones (EquipoID, TecnicoID, FechaSolicitud, Estado)
+    values (@EquipoID, @TecnicoID, @FechaSolicitud, @Estado)
+end
+GO
+
+create or alter procedure sp_ModificarReparacion
+    @ReparacionID int,
+    @EquipoID int,
+    @TecnicoID int,
+    @FechaSolicitud date,
+    @Estado varchar(20)
+as
+begin
+    update Reparaciones
+    set EquipoID = @EquipoID,
+        TecnicoID = @TecnicoID,
+        FechaSolicitud = @FechaSolicitud,
+        Estado = @Estado
+    where ReparacionID = @ReparacionID
+end
+GO
+
+create or alter procedure sp_BorrarReparacion
+    @ReparacionID int
+as
+begin
+    delete from Reparaciones
+    where ReparacionID = @ReparacionID
+end
+GO
+
+-- ================= ASIGNACIONES =================
+
+create or alter procedure sp_ConsultarAsignaciones
+as
+begin
+    select a.AsignacionID, a.ReparacionID, a.TecnicoID, t.Nombre as Tecnico,
+           a.FechaAsignacion
+    from Asignaciones a
+    inner join Tecnicos t on a.TecnicoID = t.TecnicoID
+    order by a.AsignacionID
+end
+GO
+
+create or alter procedure sp_InsertarAsignacion
+    @ReparacionID int,
+    @TecnicoID int,
+    @FechaAsignacion date
+as
+begin
+    insert into Asignaciones (ReparacionID, TecnicoID, FechaAsignacion)
+    values (@ReparacionID, @TecnicoID, @FechaAsignacion)
+end
+GO
+
+create or alter procedure sp_ModificarAsignacion
+    @AsignacionID int,
+    @ReparacionID int,
+    @TecnicoID int,
+    @FechaAsignacion date
+as
+begin
+    update Asignaciones
+    set ReparacionID = @ReparacionID,
+        TecnicoID = @TecnicoID,
+        FechaAsignacion = @FechaAsignacion
+    where AsignacionID = @AsignacionID
+end
+GO
+
+create or alter procedure sp_BorrarAsignacion
+    @AsignacionID int
+as
+begin
+    delete from Asignaciones
+    where AsignacionID = @AsignacionID
+end
+GO
+
+-- ================= DETALLES DE REPARACION =================
+
+create or alter procedure sp_ConsultarDetallesReparacion
+as
+begin
+    select DetalleID, ReparacionID, Descripcion, FechaInicio, FechaFin
+    from DetallesReparacion
+    order by DetalleID
+end
+GO
+
+create or alter procedure sp_InsertarDetalleReparacion
+    @ReparacionID int,
+    @Descripcion varchar(200),
+    @FechaInicio date,
+    @FechaFin date = null
+as
+begin
+    insert into DetallesReparacion (ReparacionID, Descripcion, FechaInicio, FechaFin)
+    values (@ReparacionID, @Descripcion, @FechaInicio, @FechaFin)
+end
+GO
+
+create or alter procedure sp_ModificarDetalleReparacion
+    @DetalleID int,
+    @ReparacionID int,
+    @Descripcion varchar(200),
+    @FechaInicio date,
+    @FechaFin date = null
+as
+begin
+    update DetallesReparacion
+    set ReparacionID = @ReparacionID,
+        Descripcion = @Descripcion,
+        FechaInicio = @FechaInicio,
+        FechaFin = @FechaFin
+    where DetalleID = @DetalleID
+end
+GO
+
+create or alter procedure sp_BorrarDetalleReparacion
+    @DetalleID int
+as
+begin
+    delete from DetallesReparacion
+    where DetalleID = @DetalleID
+end
+GO
+
+-- ================= LOGIN =================
+
+create or alter procedure sp_ConsultarCuentaAcceso
+    @NombreUsuario varchar(50)
+as
+begin
+    select CuentaID, NombreUsuario, ContrasenaHash
+    from CuentasAcceso
+    where NombreUsuario = @NombreUsuario
+      and Activo = 1
+end
+GO
+
+create or alter procedure sp_InsertarCuentaAcceso
+    @NombreUsuario varchar(50),
+    @ContrasenaHash varchar(255)
+as
+begin
+    insert into CuentasAcceso (NombreUsuario, ContrasenaHash)
+    values (@NombreUsuario, @ContrasenaHash)
+end
+GO
+
+-- Cuenta de prueba: usuario admin / contrasena Admin123*
+if not exists (select 1 from CuentasAcceso where NombreUsuario = 'admin')
+    insert into CuentasAcceso (NombreUsuario, ContrasenaHash)
+    values ('admin', '5AjywunuqvqMdNblYGQVhQ==:pwzrNLf9/Lp4VlAcZXi8KJh1C34AmYbJvd6fGggCUpw=')
+GO
