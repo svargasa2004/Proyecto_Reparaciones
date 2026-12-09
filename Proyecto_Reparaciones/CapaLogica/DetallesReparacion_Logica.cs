@@ -5,7 +5,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
 
-namespace Proyecto_Reparaciones.CapaLogica
+namespace Proyecto_Reparaciones.Capa_Logica
 {
     public class DetallesReparacion_Logica
     {

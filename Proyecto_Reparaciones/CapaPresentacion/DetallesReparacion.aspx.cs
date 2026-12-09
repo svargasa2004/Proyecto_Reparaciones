@@ -21,7 +21,7 @@ namespace Proyecto_Reparaciones.CapaPresentacion
 
         protected void LlenarGrid()
         {
-            DataTable tabla = Capa_Logica.DetalleReparacion_Logica.Consultardetallesreparacion();
+            DataTable tabla = Capa_Logica.DetallesReparacion_Logica.Consultardetallesreparacion();
             if (tabla == null)
             {
                 lblmensaje.Text = "No se pudo conectar a la base de datos. Revise la conexión en Web.config.";
@@ -76,7 +76,7 @@ namespace Proyecto_Reparaciones.CapaPresentacion
                 return;
             }
 
-            if (Capa_Logica.DetalleReparacion_Logica.Agregardetallesreparacion(reparacionID, txtdescripcion.Text.Trim(), fechaInicio, fechaFin) > 0)
+            if (Capa_Logica.DetallesReparacion_Logica.Agregardetallesreparacion(reparacionID, txtdescripcion.Text.Trim(), fechaInicio, fechaFin) > 0)
             {
                 lblmensaje.Text = "Detalle agregado.";
                 LlenarGrid();
@@ -129,7 +129,7 @@ namespace Proyecto_Reparaciones.CapaPresentacion
                 return;
             }
 
-            if (Capa_Logica.DetalleReparacion_Logica.Modificardetallesreparacion(detalleID, reparacionID, txtdescripcion.Text.Trim(), fechaInicio, fechaFin) > 0)
+            if (Capa_Logica.DetallesReparacion_Logica.Modificardetallesreparacion(detalleID, reparacionID, txtdescripcion.Text.Trim(), fechaInicio, fechaFin) > 0)
             {
                 lblmensaje.Text = "Detalle modificado.";
                 LlenarGrid();
@@ -150,7 +150,7 @@ namespace Proyecto_Reparaciones.CapaPresentacion
                 return;
             }
 
-            if (Capa_Logica.DetalleReparacion_Logica.Borrardetallesreparacion(detalleID) > 0)
+            if (Capa_Logica.DetallesReparacion_Logica.Borrardetallesreparacion(detalleID) > 0)
             {
                 lblmensaje.Text = "Detalle borrado.";
                 LlenarGrid();

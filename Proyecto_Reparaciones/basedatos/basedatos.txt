@@ -10,11 +10,11 @@ GO
 
 
 drop table if exists Asignaciones
+drop table if exists DetallesReparacion
 drop table if exists Reparaciones
 drop table if exists Equipos
 drop table if exists Tecnicos
 drop table if exists Usuarios
-drop table if exists DetallesReparacion
 GO
 
 create table Usuarios

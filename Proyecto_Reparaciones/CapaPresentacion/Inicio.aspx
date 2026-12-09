@@ -20,6 +20,7 @@
                 <li><a href="Tecnicos.aspx">Técnicos</a></li>
                 <li><a href="Reparaciones.aspx">Reparaciones</a></li>
                 <li><a href="Asignaciones.aspx">Asignaciones</a></li>
+                <li><a href="DetallesReparacion.aspx">Detalles</a></li>
                 <li>
                     <asp:LinkButton
                         ID="btnCerrarSesion"
